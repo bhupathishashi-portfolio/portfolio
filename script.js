@@ -80,7 +80,7 @@ function renderGallery(category = "All") {
 
     gallery.innerHTML = visiblePhotos.map((photo, index) => `
         <button class="photo-card" data-index="${index}">
-            <img src="images/${photo.file}"
+            image.src = `${photo.file}`;
                  alt="${photo.title}" loading="lazy">
             <div class="photo-info">
                 <small>${photo.category}</small>
