@@ -80,7 +80,7 @@ function renderGallery(category = "All") {
 
     gallery.innerHTML = visiblePhotos.map((photo, index) => `
         <button class="photo-card" data-index="${index}">
-            image.src = `${photo.file}`;
+            <img src="${photo.file}"
                  alt="${photo.title}" loading="lazy">
             <div class="photo-info">
                 <small>${photo.category}</small>
@@ -89,6 +89,7 @@ function renderGallery(category = "All") {
         </button>
     `).join("");
 }
+
 
 categories.forEach(category => {
     const button = document.createElement("button");
@@ -130,7 +131,7 @@ function showPhoto(index) {
     const photo = visiblePhotos[currentIndex];
     const image = viewer.querySelector(".viewer-image");
 
-    image.src = `images/${photo.file}`;
+    image.src = photo.file;
     image.alt = photo.title;
 
     viewer.querySelector(".viewer-title").textContent =
